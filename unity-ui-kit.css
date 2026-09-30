@@ -720,13 +720,23 @@ body {
   border-radius: var(--unity-radius-md);
   font-size: 12px;
   font-weight: 300;
+  line-height: 1.5;
 }
 
-.unity-tag-primary { background: var(--unity-primary-blue); color: var(--unity-white); }
-.unity-tag-success { background: var(--unity-success-light); color: var(--unity-success-green); }
-.unity-tag-warning { background: var(--unity-message-warning-light); color: var(--unity-message-warning-dark); }
-.unity-tag-danger { background: var(--unity-flagged-light); color: var(--unity-flagged-red); }
-.unity-tag-info { background: var(--unity-info-bg); color: var(--unity-info-text); }
+/* Solid variants (filled background) */
+.unity-tag-primary { background: var(--unity-bg-filled); color: var(--unity-text-primary); }
+.unity-tag-contrast { background: var(--unity-text-primary); color: var(--unity-white); }
+.unity-tag-info { background: var(--unity-primary-blue); color: var(--unity-white); }
+.unity-tag-success { background: var(--unity-success-green); color: var(--unity-white); }
+.unity-tag-warning { background: #FACE00; color: var(--unity-text-primary); }
+.unity-tag-danger { background: var(--unity-flagged-red); color: var(--unity-white); }
+.unity-tag-foh { background: var(--unity-stroke-gray); color: var(--unity-text-primary); }
+
+/* Pale variants (tinted background) */
+.unity-tag-info-pale { background: rgba(35, 88, 153, 0.2); color: var(--unity-primary-blue); }
+.unity-tag-success-pale { background: rgba(0, 136, 23, 0.1); color: var(--unity-success-green); }
+.unity-tag-warning-pale { background: rgba(233, 192, 0, 0.1); color: var(--unity-message-warning-dark); }
+.unity-tag-danger-pale { background: rgba(178, 29, 56, 0.1); color: var(--unity-flagged-red); }
 
 
 /* ═══════════════════════════════════════════════════════════
@@ -1332,6 +1342,15 @@ body {
 
 .unity-tooltip-wrapper:hover .unity-tooltip {
   display: block;
+}
+
+.unity-tooltip-center {
+  left: 50%;
+  transform: translateX(-50%);
+}
+.unity-tooltip-center::after {
+  left: 50%;
+  transform: translateX(-50%);
 }
 
 
