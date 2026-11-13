@@ -257,6 +257,16 @@ Options: `unity-filter-grid-2`, `unity-filter-grid-3`, `unity-filter-grid-4`, `u
 </div>
 ```
 
+**Card styling rules (verified against Figma Box component 2273:17464):**
+- Background: `var(--unity-bg-main)` (white)
+- Border: `1px solid var(--unity-stroke-gray)` (#D9D9D9)
+- Border-radius: `var(--unity-radius-sm)` (4px)
+- Box-shadow: `var(--unity-shadow-container)` (0px 1px 2px rgba(0,0,0,0.08))
+- Padding: `var(--unity-space-24)` (24px)
+- Title: 18px semibold (`unity-h3`), line-height 24px
+- Gap between header and content: 20px
+- **NEVER add decorative borders (e.g. colored border-bottom) to card titles** — the Figma design uses spacing only, no divider rules
+
 ### Panel
 
 ```html
@@ -434,7 +444,7 @@ Purple gradient sidebar, 216px wide, 48px-tall nav links. Active link uses subtl
 | Class | Purpose |
 |-------|---------|
 | `unity-navbar` | Sidebar container (216px, gradient, full-height) |
-| `unity-navbar-collapsed` | Collapsed sidebar variant (56px, icons-only) |
+| `unity-navbar-collapsed` | Collapsed sidebar variant (56px, icons-only). Also supports `unity-navbar.collapsed` modifier for JS toggle. |
 | `unity-navbar-logo` | Logo area in sidebar |
 | `unity-navbar-search` | Search row in sidebar |
 | `unity-navbar-footer` | Footer section (auto margin-top, border separator) |
@@ -911,9 +921,11 @@ unity-page (style="flex-direction:row;")
 
 ### Recipe: Detail View with Sidebar (Collapsed)
 
+Use `unity-navbar-collapsed` for a static collapsed sidebar, or add the `collapsed` class to `unity-navbar` for JS-toggled collapse (hamburger menu).
+
 ```
 unity-page (style="flex-direction:row;")
-├── aside.unity-navbar-collapsed (56px icon-only)
+├── aside.unity-navbar-collapsed (56px icon-only)  /* or aside.unity-navbar.collapsed */
 │   ├── unity-navbar-logo → <img> white logo (28px)
 │   ├── unity-nav-link (icon only, badges position absolute top-right)
 │   └── unity-navbar-footer
@@ -1040,3 +1052,7 @@ unity-modal-overlay
 | Using `style="font-weight:bold"` | Use `unity-body-semibold`, `unity-h5`, etc. |
 | Adding custom grid CSS | Use `unity-grid` + `unity-col-{n}` or `unity-filter-grid-{n}` |
 | Inline positioning for dropdown | Use `data-unity-dropdown` + `unity-dropdown-menu` |
+| Adding border-bottom to card titles | Never. Cards use gap spacing between header and content, no divider rules |
+| Multiple search inputs on one screen | One search per screen context — either topbar OR page toolbar, not both |
+| Separate "Views" dropdown above filters | All filtering UI lives in the toolbar row as standard `unity-input unity-select` dropdowns |
+| Using `border-radius: var(--unity-radius-lg)` on cards | Cards use `var(--unity-radius-sm)` (4px). Only modals/overlays use larger radii |

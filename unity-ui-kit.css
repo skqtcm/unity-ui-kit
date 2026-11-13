@@ -410,7 +410,13 @@ body {
   transform: rotate(45deg);
 }
 
+.unity-checkbox input[type="checkbox"]:hover:checked {
+  background: #0b3971;
+  border-color: #0b3971;
+}
+
 .unity-checkbox input[type="checkbox"]:focus-visible {
+  border-color: var(--unity-primary-blue);
   box-shadow: var(--unity-focus-default);
 }
 
@@ -648,6 +654,22 @@ body {
   border: solid var(--unity-white);
   border-width: 0 2px 2px 0;
   transform: rotate(45deg);
+}
+
+.unity-table input[type="checkbox"]:hover:checked {
+  background: #0b3971;
+  border-color: #0b3971;
+}
+
+.unity-table input[type="checkbox"]:focus-visible {
+  border-color: var(--unity-primary-blue);
+  box-shadow: var(--unity-focus-default);
+}
+
+.unity-table input[type="checkbox"]:disabled {
+  background: var(--unity-bg-disabled);
+  opacity: 0.6;
+  cursor: not-allowed;
 }
 
 
@@ -1029,17 +1051,23 @@ body {
   color: rgba(255, 255, 255, 0.6);
   font-size: 14px;
   text-decoration: none;
-  transition: all var(--unity-transition-fast);
+  transition: background var(--unity-transition-fast), color var(--unity-transition-fast), border-radius var(--unity-transition-fast);
 }
 
 .unity-nav-link:hover {
   background: rgba(255, 255, 255, 0.1);
   color: var(--unity-white);
+  border-radius: 6px;
+  margin: 0 8px;
+  padding: 0 var(--unity-space-8);
 }
 
 .unity-nav-link.active {
   background: rgba(255, 255, 255, 0.1);
   color: var(--unity-white);
+  border-radius: 6px;
+  margin: 0 8px;
+  padding: 0 var(--unity-space-8);
 }
 
 .unity-nav-link:active {
@@ -1050,7 +1078,7 @@ body {
   margin-left: auto;
   min-width: 21px;
   height: 21px;
-  border-radius: 50%;
+  border-radius: 10.5px;
   background: var(--unity-flagged-red);
   color: var(--unity-white);
   font-size: 12px;
@@ -1065,7 +1093,7 @@ body {
   display: flex;
   align-items: center;
   gap: var(--unity-space-8);
-  padding: 0 var(--unity-space-8);
+  padding: 0 var(--unity-space-16);
   height: 48px;
   color: rgba(255, 255, 255, 0.6);
   font-size: 14px;
@@ -1083,7 +1111,7 @@ body {
 }
 
 .unity-navbar-logo {
-  padding: var(--unity-space-12) var(--unity-space-8);
+  padding: var(--unity-space-12) 13px;
 }
 
 .unity-navbar-logo img {
@@ -1093,26 +1121,35 @@ body {
 }
 
 /* Collapsed sidebar variant */
+.unity-navbar.collapsed,
 .unity-navbar-collapsed {
-  background: linear-gradient(180deg, #220A56 0%, #671E78 49%, #2C1F64 79%, #2B0F5C 100%);
   padding: 0 0 var(--unity-space-16) 0;
-  display: flex;
-  flex-direction: column;
   align-items: center;
   gap: 0;
   width: 56px;
-  min-height: 100vh;
-  flex-shrink: 0;
 }
 
+.unity-navbar.collapsed .unity-nav-link,
 .unity-navbar-collapsed .unity-nav-link {
   justify-content: center;
   padding: 0;
+  margin: 0;
   width: 48px;
   height: 48px;
   position: relative;
+  border-radius: 6px;
 }
 
+.unity-navbar.collapsed .unity-nav-link:hover,
+.unity-navbar.collapsed .unity-nav-link.active,
+.unity-navbar-collapsed .unity-nav-link:hover,
+.unity-navbar-collapsed .unity-nav-link.active {
+  margin: 0;
+  padding: 0;
+  width: 48px;
+}
+
+.unity-navbar.collapsed .unity-nav-link-badge,
 .unity-navbar-collapsed .unity-nav-link-badge {
   position: absolute;
   top: 4px;
@@ -1124,10 +1161,12 @@ body {
   padding: 0 3px;
 }
 
+.unity-navbar.collapsed .unity-navbar-logo,
 .unity-navbar-collapsed .unity-navbar-logo {
   padding: var(--unity-space-12) 0;
 }
 
+.unity-navbar.collapsed .unity-navbar-logo img,
 .unity-navbar-collapsed .unity-navbar-logo img {
   height: 48px;
 }
@@ -1135,11 +1174,15 @@ body {
 /* Sidebar interactive toggle: logo swap */
 .unity-navbar .unity-logo-collapsed { display: none; }
 .unity-navbar .unity-logo-expanded { display: block; }
+.unity-navbar.collapsed .unity-logo-expanded,
 .unity-navbar-collapsed .unity-logo-expanded { display: none; }
+.unity-navbar.collapsed .unity-logo-collapsed,
 .unity-navbar-collapsed .unity-logo-collapsed { display: block; }
 
 /* Sidebar interactive toggle: nav labels */
+.unity-navbar.collapsed .unity-nav-label,
 .unity-navbar-collapsed .unity-nav-label { display: none; }
+.unity-navbar.collapsed .unity-navbar-search,
 .unity-navbar-collapsed .unity-navbar-search { justify-content: center; padding: 0; width: 48px; height: 48px; }
 
 /* Block Header (sub-page navigation) */
