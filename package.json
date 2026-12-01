@@ -1,7 +1,7 @@
 {
   "name": "unity-ui-kit",
   "version": "1.1.0",
-  "description": "Unity UI Kit v1.0 design tokens, component APIs, and icon keys extracted from Figma + Material Design Icons",
+  "description": "Unity UI Kit design tokens, component APIs, and icon keys extracted from Figma + Material Design Icons",
   "main": "index.js",
   "types": "unity-ui-kit.d.ts",
   "files": [
