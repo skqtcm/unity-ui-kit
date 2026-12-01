@@ -1,4 +1,4 @@
-# Unity UI Kit v1.1
+# Unity UI Kit v1.2
 
 A complete design system extracted from the **Unity UI Kit v1.0 Figma library**, packaged as:
 - CSS framework with design tokens
@@ -13,18 +13,47 @@ Built for creating pixel-accurate, accessible HTML prototypes that match the Fig
 
 ## Installation
 
-### Option 1 — npm (from Azure DevOps)
+### Option 1 — npm (from Azure DevOps) — recommended
+
+The kit is installed straight from the prod Git repo (it is not on the public npm registry). Pin a release tag so builds are reproducible:
 
 ```bash
-npm install git+https://qtcado.qtcm.com/DefaultCollection/UX_Team/_git/Unity_UI-Kit
+npm install "git+https://qtcado.qtcm.com/DefaultCollection/UX_Team/_git/Unity_UI-Kit#v1.2.0"
 ```
 
-Then reference the assets from `node_modules/unity-ui-kit/`:
+Upgrade later by changing the tag in `package.json` (or re-running the command with a new tag) and running `npm install`. Omit `#v1.2.0` to always take the latest `main`.
+
+**With a bundler (Vite, webpack, Angular, Next.js…)**
+
+```js
+import 'unity-ui-kit/css';          // styles
+import 'unity-ui-kit/js';           // behaviors → window.Unity (modal, tabs, toast…)
+import logo from 'unity-ui-kit/assets/logo-lqtchs-dark-blue.svg';
+```
+
+Angular (`angular.json`): add `"node_modules/unity-ui-kit/unity-ui-kit.css"` to `styles` and `"node_modules/unity-ui-kit/unity-ui-kit.js"` to `scripts`.
+
+**Plain HTML (no bundler)**
 
 ```html
 <link href="node_modules/unity-ui-kit/unity-ui-kit.css" rel="stylesheet">
 <script src="node_modules/unity-ui-kit/unity-ui-kit.js" defer></script>
 ```
+
+Fonts (Public Sans, Material Symbols) still load from Google Fonts — see Quick Start.
+
+**Tokens in code (Node / TypeScript, fully typed)**
+
+```js
+const kit = require('unity-ui-kit');        // or: import kit from 'unity-ui-kit';
+kit.getColor('primary-blue');              // → { hex, key, ... }
+kit.getComponent('button_unity');
+kit.getMaterialIcon('add');                 // → { name, usage: '<span ...>add</span>' }
+```
+
+Raw JSON is also available: `unity-ui-kit/tokens`, `unity-ui-kit/icons`, `unity-ui-kit/material-icons`, `unity-ui-kit/figma-map`.
+
+**What's in the package:** CSS, JS, TypeScript types, token/icon JSON, Figma→CSS map, logos (`assets/*.svg`), page templates (`templates/`), `snippets.html`, and AI instructions (`SKILL.md`, `AGENTS.md`). Reference screenshots and dev tooling are excluded.
 
 ### Option 2 — Git submodule
 
@@ -790,3 +819,4 @@ Open `snippets.html` in a browser to see all components rendered interactively.
 |---------|------|---------|
 | 1.0 | 2026-08-22 | Initial token export from Figma |
 | 1.1 | 2026-08-24 | Material icons, CSS framework, JS behaviors, dark mode, responsive grid, animations, templates, accessibility |
+| 1.2.0 | 2026-12-01 | npm package fixed: ships JS, logos, templates, Figma map, AI docs; import subpaths (`unity-ui-kit/css`, `/js`, `/tokens`…); typed runtime API; no runtime dependencies; release tags. Checkbox hover/focus, collapsible navbar, tag solid/pale, centered tooltips |

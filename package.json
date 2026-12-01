@@ -1,29 +1,61 @@
 {
   "name": "unity-ui-kit",
-  "version": "1.1.0",
-  "description": "Unity UI Kit design tokens, component APIs, and icon keys extracted from Figma + Material Design Icons",
+  "version": "1.2.0",
+  "description": "Unity UI Kit — CSS framework, JS behaviors, design tokens, component APIs, and icon keys extracted from Figma + Material Design Icons",
   "main": "index.js",
   "types": "unity-ui-kit.d.ts",
+  "style": "unity-ui-kit.css",
+  "exports": {
+    ".": {
+      "types": "./unity-ui-kit.d.ts",
+      "default": "./index.js"
+    },
+    "./css": "./unity-ui-kit.css",
+    "./js": "./unity-ui-kit.js",
+    "./unity-ui-kit.css": "./unity-ui-kit.css",
+    "./unity-ui-kit.js": "./unity-ui-kit.js",
+    "./tokens": "./unity-ui-kit-complete.json",
+    "./icons": "./unity-ui-kit-icons.json",
+    "./material-icons": "./unity-ui-kit-material-icons.json",
+    "./figma-map": "./figma-to-css-map.json",
+    "./assets/*": "./assets/*",
+    "./templates/*": "./templates/*",
+    "./package.json": "./package.json"
+  },
   "files": [
     "index.js",
     "unity-ui-kit.css",
+    "unity-ui-kit.js",
+    "unity-ui-kit.d.ts",
     "unity-ui-kit-complete.json",
     "unity-ui-kit-icons.json",
     "unity-ui-kit-material-icons.json",
-    "unity-ui-kit.d.ts"
+    "figma-to-css-map.json",
+    "assets/*.svg",
+    "templates/",
+    "snippets.html",
+    "SKILL.md",
+    "AGENTS.md"
   ],
+  "sideEffects": [
+    "*.css",
+    "./unity-ui-kit.js"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://qtcado.qtcm.com/DefaultCollection/UX_Team/_git/Unity_UI-Kit"
+  },
   "keywords": [
     "unity",
     "ui-kit",
     "design-tokens",
-    "figma"
+    "figma",
+    "css"
   ],
   "license": "UNLICENSED",
   "private": true,
-  "dependencies": {
-    "@material-symbols/metadata": "^0.46.0"
-  },
   "devDependencies": {
+    "@material-symbols/metadata": "^0.46.0",
     "puppeteer": "^25.9.0"
   }
 }

@@ -2,7 +2,7 @@ const kit = require('./unity-ui-kit-complete.json');
 const icons = require('./unity-ui-kit-icons.json');
 const materialIcons = require('./unity-ui-kit-material-icons.json');
 
-module.exports = {
+const api = {
   meta: kit.meta,
   colors: kit.colors,
   typography: kit.typography,
@@ -53,3 +53,7 @@ module.exports = {
     return kit.components.filter(c => deprecated || !c.deprecated);
   }
 };
+
+module.exports = api;
+// Allow `import kit from 'unity-ui-kit'` with or without esModuleInterop.
+module.exports.default = api;

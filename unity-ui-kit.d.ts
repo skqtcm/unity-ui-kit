@@ -1,4 +1,4 @@
-/** Unity UI Kit v1.1.0 — Type definitions for unity-ui-kit-complete.json */
+/** Unity UI Kit v1.2.0 — Type definitions for unity-ui-kit-complete.json */
 
 export interface UnityUIKit {
   meta: Meta;
@@ -133,3 +133,42 @@ export interface UsageSnippets {
   applyEffect: string;
   loadFonts: Array<{ family: string; style: string }>;
 }
+
+/* ---------------------------------------------------------------------------
+ * Runtime API exported by `require('unity-ui-kit')` / `import kit from 'unity-ui-kit'`
+ * ------------------------------------------------------------------------- */
+
+declare const unityUIKit: {
+  meta: Meta;
+  colors: Colors;
+  typography: Typography;
+  spacing: Spacing;
+  effects: Record<string, EffectStyle>;
+  components: ComponentSet[];
+  icons: Record<string, IconEntry>;
+  materialIcons: MaterialIconsFile;
+  usage: UsageSnippets;
+
+  /** Find a non-deprecated component set by its Figma name, e.g. "button_unity". */
+  getComponent(name: string): ComponentSet | undefined;
+  /** Find a component set by its Figma key. */
+  getComponentByKey(key: string): ComponentSet | undefined;
+  /** Look up a Figma icon component by name. */
+  getIcon(name: string): IconEntry | null;
+  /** Check a Material Symbols icon name and get its HTML usage snippet. */
+  getMaterialIcon(name: string): MaterialIconResult | null;
+  /** All available Material Symbols icon names. */
+  listMaterialIcons(): string[];
+  /** Primitive or semantic color token by name. */
+  getColor(name: string): ColorToken | null;
+  /** Spacing token by name. */
+  getSpacing(name: string): SpacingToken | null;
+  /** Text style by name. */
+  getTextStyle(name: string): TextStyle | null;
+  /** Effect (shadow) style by name. */
+  getEffect(name: string): EffectStyle | null;
+  /** All component sets; pass { deprecated: true } to include deprecated ones. */
+  listComponents(options?: { deprecated?: boolean }): ComponentSet[];
+};
+
+export default unityUIKit;
