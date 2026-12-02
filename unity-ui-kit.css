@@ -2054,6 +2054,14 @@ body {
   color: var(--unity-white);
 }
 
+/* Stacked: title row on top, content (e.g. search filters) below */
+.unity-header-branded-stacked {
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--unity-space-20);
+  padding-bottom: var(--unity-space-24);
+}
+
 .unity-header-branded .unity-h2,
 .unity-header-branded .unity-h3 {
   color: inherit;

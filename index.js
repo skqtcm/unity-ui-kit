@@ -55,5 +55,5 @@ const api = {
 };
 
 module.exports = api;
-// Allow `import kit from 'unity-ui-kit'` with or without esModuleInterop.
+// Allow `import kit from '@ux-team/unity-ui-kit'` with or without esModuleInterop.
 module.exports.default = api;

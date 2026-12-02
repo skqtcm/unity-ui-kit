@@ -1,0 +1,48 @@
+# Unity UI Kit — CI + release.
+#   • every push / PR to main: install, lint templates, check the package contents
+#   • a tag vX.Y.Z on main: also publish @ux-team/unity-ui-kit to the ux-team feed
+trigger:
+  branches:
+    include: [main]
+  tags:
+    include: ['v*']
+
+pr:
+  branches:
+    include: [main]
+
+# Azure DevOps Server (qtcado) has no Microsoft-hosted agents — use the self-hosted pool.
+# The agent needs Node.js >= 18 on PATH.
+pool:
+  name: Default
+  demands:
+    - npm
+
+steps:
+  - script: node --version && npm --version
+    displayName: Node version
+
+  - script: npm ci
+    displayName: Install
+
+  - script: npm test
+    displayName: Lint templates against SKILL.md rules
+
+  - script: npm pack --dry-run
+    displayName: Show package contents
+
+  # Release: only for tags. The tag must match package.json "version" (v1.3.0 ⇔ 1.3.0).
+  - script: |
+      node -e "const v=require('./package.json').version, t='$(Build.SourceBranchName)'; if (t!=='v'+v) { console.error('Tag '+t+' does not match package.json version '+v); process.exit(1) }"
+    displayName: Check tag matches version
+    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
+
+  - task: npmAuthenticate@0
+    displayName: Authenticate to ux-team feed
+    inputs:
+      workingFile: .npmrc
+    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))
+
+  - script: npm publish
+    displayName: Publish to ux-team feed
+    condition: and(succeeded(), startsWith(variables['Build.SourceBranch'], 'refs/tags/v'))

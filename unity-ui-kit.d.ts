@@ -1,4 +1,4 @@
-/** Unity UI Kit v1.2.0 — Type definitions for unity-ui-kit-complete.json */
+/** Unity UI Kit v1.3.0 — Type definitions for unity-ui-kit-complete.json */
 
 export interface UnityUIKit {
   meta: Meta;
@@ -135,7 +135,7 @@ export interface UsageSnippets {
 }
 
 /* ---------------------------------------------------------------------------
- * Runtime API exported by `require('unity-ui-kit')` / `import kit from 'unity-ui-kit'`
+ * Runtime API exported by `require('@ux-team/unity-ui-kit')` / `import kit from '@ux-team/unity-ui-kit'`
  * ------------------------------------------------------------------------- */
 
 declare const unityUIKit: {

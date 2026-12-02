@@ -2,3 +2,4 @@ node_modules/
 .playwright-mcp/
 .remember/
 .claude/settings.local.json
+*.tgz

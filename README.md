@@ -1,4 +1,4 @@
-# Unity UI Kit v1.2
+# Unity UI Kit v1.3
 
 A complete design system extracted from the **Unity UI Kit v1.0 Figma library**, packaged as:
 - CSS framework with design tokens
@@ -13,31 +13,50 @@ Built for creating pixel-accurate, accessible HTML prototypes that match the Fig
 
 ## Installation
 
-### Option 1 — npm (from Azure DevOps) — recommended
+### Option 1 — npm from the `ux-team` feed — recommended
 
-The kit is installed straight from the prod Git repo (it is not on the public npm registry). Pin a release tag so builds are reproducible:
+The kit is published as **`@ux-team/unity-ui-kit`** to the private Azure Artifacts feed `ux-team` on qtcado (not the public npm registry).
 
-```bash
-npm install "git+https://qtcado.qtcm.com/DefaultCollection/UX_Team/_git/Unity_UI-Kit#v1.2.0"
+**One-time setup per machine** (≈2 min):
+
+1. Create a Personal Access Token: qtcado → your avatar → **Security** → **Personal access tokens** → New token, scope **Packaging (Read)**.
+2. Add it to your user-level `~/.npmrc` (`%USERPROFILE%\.npmrc` on Windows), replacing `BASE64_PAT` with the Base64 of the token (PowerShell: `[Convert]::ToBase64String([Text.Encoding]::UTF8.GetBytes('YOUR_PAT'))`):
+
+```ini
+//qtcado.qtcm.com/DefaultCollection/UX_Team/_packaging/ux-team/npm/registry/:username=ux-team
+//qtcado.qtcm.com/DefaultCollection/UX_Team/_packaging/ux-team/npm/registry/:_password=BASE64_PAT
+//qtcado.qtcm.com/DefaultCollection/UX_Team/_packaging/ux-team/npm/registry/:email=npm
 ```
 
-Upgrade later by changing the tag in `package.json` (or re-running the command with a new tag) and running `npm install`. Omit `#v1.2.0` to always take the latest `main`.
+**In each project**, add a `.npmrc` next to `package.json` (commit it — it contains no secrets):
+
+```ini
+@ux-team:registry=https://qtcado.qtcm.com/DefaultCollection/UX_Team/_packaging/ux-team/npm/registry/
+```
+
+Then:
+
+```bash
+npm install @ux-team/unity-ui-kit        # install
+npm update @ux-team/unity-ui-kit         # upgrade to the latest compatible release
+npm view @ux-team/unity-ui-kit versions  # list releases
+```
 
 **With a bundler (Vite, webpack, Angular, Next.js…)**
 
 ```js
-import 'unity-ui-kit/css';          // styles
-import 'unity-ui-kit/js';           // behaviors → window.Unity (modal, tabs, toast…)
-import logo from 'unity-ui-kit/assets/logo-lqtchs-dark-blue.svg';
+import '@ux-team/unity-ui-kit/css';     // styles
+import '@ux-team/unity-ui-kit/js';      // behaviors → window.Unity (modal, tabs, toast…)
+import logo from '@ux-team/unity-ui-kit/assets/logo-lqtchs-dark-blue.svg';
 ```
 
-Angular (`angular.json`): add `"node_modules/unity-ui-kit/unity-ui-kit.css"` to `styles` and `"node_modules/unity-ui-kit/unity-ui-kit.js"` to `scripts`.
+Angular (`angular.json`): add `"node_modules/@ux-team/unity-ui-kit/unity-ui-kit.css"` to `styles` and `"node_modules/@ux-team/unity-ui-kit/unity-ui-kit.js"` to `scripts`.
 
 **Plain HTML (no bundler)**
 
 ```html
-<link href="node_modules/unity-ui-kit/unity-ui-kit.css" rel="stylesheet">
-<script src="node_modules/unity-ui-kit/unity-ui-kit.js" defer></script>
+<link href="node_modules/@ux-team/unity-ui-kit/unity-ui-kit.css" rel="stylesheet">
+<script src="node_modules/@ux-team/unity-ui-kit/unity-ui-kit.js" defer></script>
 ```
 
 Fonts (Public Sans, Material Symbols) still load from Google Fonts — see Quick Start.
@@ -45,23 +64,33 @@ Fonts (Public Sans, Material Symbols) still load from Google Fonts — see Quick
 **Tokens in code (Node / TypeScript, fully typed)**
 
 ```js
-const kit = require('unity-ui-kit');        // or: import kit from 'unity-ui-kit';
-kit.getColor('primary-blue');              // → { hex, key, ... }
+const kit = require('@ux-team/unity-ui-kit');   // or: import kit from '@ux-team/unity-ui-kit';
+kit.getColor('primary-blue');                   // → { hex, key, ... }
 kit.getComponent('button_unity');
-kit.getMaterialIcon('add');                 // → { name, usage: '<span ...>add</span>' }
+kit.getMaterialIcon('add');                     // → { name, usage: '<span ...>add</span>' }
 ```
 
-Raw JSON is also available: `unity-ui-kit/tokens`, `unity-ui-kit/icons`, `unity-ui-kit/material-icons`, `unity-ui-kit/figma-map`.
+Raw JSON is also available: `@ux-team/unity-ui-kit/tokens`, `/icons`, `/material-icons`, `/figma-map`.
 
 **What's in the package:** CSS, JS, TypeScript types, token/icon JSON, Figma→CSS map, logos (`assets/*.svg`), page templates (`templates/`), `snippets.html`, and AI instructions (`SKILL.md`, `AGENTS.md`). Reference screenshots and dev tooling are excluded.
 
-### Option 2 — Git submodule
+### Option 2 — npm straight from Git (no feed setup)
+
+Works with just your Azure DevOps Git access (Git Credential Manager signs you in). Pin a release tag:
+
+```bash
+npm install "git+https://qtcado.qtcm.com/DefaultCollection/UX_Team/_git/Unity_UI-Kit#v1.3.0"
+```
+
+The package name is the same (`@ux-team/unity-ui-kit`), so imports are identical to Option 1.
+
+### Option 3 — Git submodule
 
 ```bash
 git submodule add https://qtcado.qtcm.com/DefaultCollection/UX_Team/_git/Unity_UI-Kit vendor/unity-ui-kit
 ```
 
-### Option 3 — Manual copy
+### Option 4 — Manual copy
 
 Download or clone the repo and copy `unity-ui-kit.css` and `unity-ui-kit.js` into your project.
 
@@ -776,7 +805,7 @@ See `figma-to-css-map.json` for the complete mapping. Example:
 ### Node.js API
 
 ```js
-const kit = require('unity-ui-kit');
+const kit = require('@ux-team/unity-ui-kit');
 
 kit.getComponent('button_unity');     // Component metadata
 kit.getIcon('calendar');              // Figma icon key + nodeId
@@ -820,3 +849,4 @@ Open `snippets.html` in a browser to see all components rendered interactively.
 | 1.0 | 2026-08-22 | Initial token export from Figma |
 | 1.1 | 2026-08-24 | Material icons, CSS framework, JS behaviors, dark mode, responsive grid, animations, templates, accessibility |
 | 1.2.0 | 2026-12-01 | npm package fixed: ships JS, logos, templates, Figma map, AI docs; import subpaths (`unity-ui-kit/css`, `/js`, `/tokens`…); typed runtime API; no runtime dependencies; release tags. Checkbox hover/focus, collapsible navbar, tag solid/pale, centered tooltips |
+| 1.3.0 | 2026-12-01 | Published as `@ux-team/unity-ui-kit` to the Azure Artifacts `ux-team` feed; CI pipeline (lint + release on tag); template linter (`npm test`); `unity-header-branded-stacked` modifier |

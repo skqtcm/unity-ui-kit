@@ -1,6 +1,6 @@
 {
-  "name": "unity-ui-kit",
-  "version": "1.2.0",
+  "name": "@ux-team/unity-ui-kit",
+  "version": "1.3.0",
   "description": "Unity UI Kit — CSS framework, JS behaviors, design tokens, component APIs, and icon keys extracted from Figma + Material Design Icons",
   "main": "index.js",
   "types": "unity-ui-kit.d.ts",
@@ -41,9 +41,16 @@
     "*.css",
     "./unity-ui-kit.js"
   ],
+  "scripts": {
+    "test": "node scripts/lint.js",
+    "lint": "node scripts/lint.js"
+  },
   "repository": {
     "type": "git",
     "url": "git+https://qtcado.qtcm.com/DefaultCollection/UX_Team/_git/Unity_UI-Kit"
+  },
+  "publishConfig": {
+    "registry": "https://qtcado.qtcm.com/DefaultCollection/UX_Team/_packaging/ux-team/npm/registry/"
   },
   "keywords": [
     "unity",
@@ -53,7 +60,6 @@
     "css"
   ],
   "license": "UNLICENSED",
-  "private": true,
   "devDependencies": {
     "@material-symbols/metadata": "^0.46.0",
     "puppeteer": "^25.9.0"

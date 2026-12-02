@@ -481,6 +481,18 @@ Purple gradient sidebar, 216px wide, 48px-tall nav links. Active link uses subtl
 </div>
 ```
 
+**Stacked variant** (title row on top, search filters below) — add `unity-header-branded-stacked`:
+
+```html
+<div class="unity-header-branded unity-header-branded-stacked">
+  <div class="unity-row-between">
+    <div class="unity-header-branded-title">...</div>
+    <div class="unity-btn-group">...</div>
+  </div>
+  <!-- filters / search panel content -->
+</div>
+```
+
 ### Search Panel
 
 ```html
