@@ -877,3 +877,4 @@ Open `snippets.html` in a browser to see all components rendered interactively.
 | 1.1 | 2026-08-24 | Material icons, CSS framework, JS behaviors, dark mode, responsive grid, animations, templates, accessibility |
 | 1.2.0 | 2026-12-01 | npm package fixed: ships JS, logos, templates, Figma map, AI docs; import subpaths (`unity-ui-kit/css`, `/js`, `/tokens`…); typed runtime API; no runtime dependencies; release tags. Checkbox hover/focus, collapsible navbar, tag solid/pale, centered tooltips |
 | 1.3.0 | 2026-12-01 | Published as `@ux-team/unity-ui-kit` to the Azure Artifacts `ux-team` feed; CI pipeline (lint + release on tag); template linter (`npm test`); `unity-header-branded-stacked` modifier |
+| 1.3.1 | 2026-12-01 | README: migration guide from the unscoped git install to `@ux-team/unity-ui-kit` |

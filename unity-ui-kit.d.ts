@@ -1,4 +1,4 @@
-/** Unity UI Kit v1.3.0 — Type definitions for unity-ui-kit-complete.json */
+/** Unity UI Kit v1.3.1 — Type definitions for unity-ui-kit-complete.json */
 
 export interface UnityUIKit {
   meta: Meta;
