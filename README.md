@@ -74,6 +74,33 @@ Raw JSON is also available: `@ux-team/unity-ui-kit/tokens`, `/icons`, `/material
 
 **What's in the package:** CSS, JS, TypeScript types, token/icon JSON, Figma→CSS map, logos (`assets/*.svg`), page templates (`templates/`), `snippets.html`, and AI instructions (`SKILL.md`, `AGENTS.md`). Reference screenshots and dev tooling are excluded.
 
+### Migrating from `unity-ui-kit` (git install, v1.2.0 and earlier)
+
+Since v1.3.0 the package is named **`@ux-team/unity-ui-kit`**. If your project installed the kit from Git under the old name `unity-ui-kit`, switch over:
+
+1. Remove the old package and install the new one (after the one-time feed setup above):
+
+   ```bash
+   npm uninstall unity-ui-kit
+   npm install @ux-team/unity-ui-kit
+   ```
+
+2. Update every import and path — add the `@ux-team/` scope:
+
+   | Before | After |
+   |--------|-------|
+   | `import 'unity-ui-kit/css'` | `import '@ux-team/unity-ui-kit/css'` |
+   | `require('unity-ui-kit')` | `require('@ux-team/unity-ui-kit')` |
+   | `node_modules/unity-ui-kit/unity-ui-kit.css` | `node_modules/@ux-team/unity-ui-kit/unity-ui-kit.css` |
+   | `node_modules/unity-ui-kit/unity-ui-kit.js` | `node_modules/@ux-team/unity-ui-kit/unity-ui-kit.js` |
+   | `node_modules/unity-ui-kit/assets/…` | `node_modules/@ux-team/unity-ui-kit/assets/…` |
+
+   Check `angular.json`, HTML `<link>`/`<script>` tags, and bundler configs too. A quick search: `grep -rn "unity-ui-kit" --include=*.{js,ts,json,html,scss} . | grep -v "@ux-team"`
+
+3. Commit the project `.npmrc` (scope → feed mapping) so CI and teammates resolve the package.
+
+File names inside the package (`unity-ui-kit.css`, `unity-ui-kit.js`), CSS classes, and the JS API are unchanged — only the package name changed.
+
 ### Option 2 — npm straight from Git (no feed setup)
 
 Works with just your Azure DevOps Git access (Git Credential Manager signs you in). Pin a release tag:
